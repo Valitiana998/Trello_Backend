@@ -29,3 +29,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/comments/{comment}', [CommentController::class, 'update']);
     Route::delete('/comments/{comment}', [CommentController::class, 'destroy']);
 });
+
+// Toujours retourner une erreur JSON explicite pour les routes API inconnues,
+// notamment lorsqu'un identifiant de projet est absent dans l'URL.
+Route::fallback(fn () => response()->json([
+    'message' => 'Route API introuvable. Vérifiez le chemin et les identifiants fournis.',
+], 404));

@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Comment;
 use App\Models\Project;
 use App\Models\Ticket;
-use App\Models\Comment;
 use Illuminate\Http\Request;
 
 class TicketController extends Controller
@@ -26,7 +26,7 @@ class TicketController extends Controller
             'title' => ['required', 'string', 'max:160'],
             'description' => ['required', 'string', 'max:5000'],
             'status' => ['sometimes', 'in:À faire,En cours,En validation,Terminé'],
-            'estimate_date' => ['required', 'date', 'after_or_equal:today'],
+            'estimate_date' => ['sometimes', 'nullable', 'date'],
             'assignee_ids' => ['sometimes', 'array'],
             'assignee_ids.*' => ['string'],
         ]);
@@ -50,7 +50,7 @@ class TicketController extends Controller
             'title' => ['sometimes', 'required', 'string', 'max:160'],
             'description' => ['sometimes', 'required', 'string', 'max:5000'],
             'status' => ['sometimes', 'required', 'in:À faire,En cours,En validation,Terminé'],
-            'estimate_date' => ['sometimes', 'required', 'date'],
+            'estimate_date' => ['sometimes', 'nullable', 'date'],
             'assignee_ids' => ['sometimes', 'array'],
             'assignee_ids.*' => ['string'],
         ]);
